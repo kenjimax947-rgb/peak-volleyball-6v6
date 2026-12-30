@@ -1,0 +1,43 @@
+; Native 6v6 indoor volleyball. Metres, kilograms, seconds.
+config_version=5
+
+[application]
+config/name="巅峰排球 6V6"
+config/description="浙江高校巡回赛 · 星程版 · 决胜三局和 119 关巡回赛"
+config/version="3.3.0"
+run/main_scene="res://match.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+run/max_fps=144
+boot_splash/bg_color=Color(0.024, 0.063, 0.113, 1)
+boot_splash/show_image=false
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[input_devices]
+buffering/agile_event_flushing=true
+
+[physics]
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=9.81
+jolt_physics_3d/limits/max_angular_velocity=62.0
+common/physics_ticks_per_second=120
+common/max_physics_steps_per_frame=16
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=2048
+environment/defaults/default_clear_color=Color(0.052, 0.113, 0.19, 1)
+textures/default_filters/anisotropic_filtering_level=2
+
+[threading]
+worker_pool/max_threads=6

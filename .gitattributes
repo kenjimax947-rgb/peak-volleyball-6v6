@@ -1,0 +1,21 @@
+# Keep the verified files byte for byte in a fresh checkout on every OS.
+* -text
+*.gd linguist-language=GDScript
+*.vbr binary
+*.blend binary
+*.glb binary
+*.res binary
+*.pyd binary
+*.dll binary
+*.exe binary
+*.wav binary
+*.ogg binary
+*.pcm binary
+*.jpg binary
+*.png binary
+*.gz binary
+*.zip binary
+*.cat binary
+*.uid linguist-generated=true
+*.import linguist-generated=true
+Windows/network/** linguist-vendored=true

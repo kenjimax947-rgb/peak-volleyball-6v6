@@ -1,0 +1,14 @@
+巅峰排球 6V6 · 力量重扣版
+
+使用了 Pixel Art VFX 的两段 CC0 1.0 音效
+https://pixelartvfx.com/free-assets/sounds/
+
+Big explosion
+https://pixelartvfx.com/sfx-library/big-explosion.wav
+Small explosion
+https://pixelartvfx.com/sfx-library/small-explosion.wav
+
+许可声明
+https://creativecommons.org/publicdomain/zero/1.0/
+
+这两段音效经过截取、滤波、变调、包络调整和混音，与游戏的击球声、低频冲击和球馆早期反射合成。扣球按估算力量连续调整音量，使用 15 档音色，每档 4 个变体。比赛时直接使用本地声音，无需联网。

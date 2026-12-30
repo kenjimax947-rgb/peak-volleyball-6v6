@@ -1,0 +1,12 @@
+﻿巅峰排球 6V6   /   星程版 3.2
+Godot、球场、美术、音频的说明及许可证见同目录的原始署名文件。
+
+网络传输组件
+iroh 1.2.0，n0-computer，MIT 或 Apache-2.0 双许可
+https://pypi.org/project/iroh/1.2.0/
+https://github.com/n0-computer/iroh-ffi
+
+Windows 助手使用 CPython 3.13.12 官方内嵌版。
+https://www.python.org/downloads/release/python-31312/
+CPython 的许可见 network/LICENSE.txt。
+iroh 许可见 network/iroh/LICENSE-MIT.txt 和 network/iroh/LICENSE-APACHE.txt。

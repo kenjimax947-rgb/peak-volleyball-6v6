@@ -1,0 +1,120 @@
+extends "res://qa/fixture.gd"
+## Exercises the production menu via mouse/keyboard, with an isolated profile.
+var rendered:=false
+
+func interact(code:String)->void:
+    if rendered:await ui(code)
+    else:g.menu_action(code)
+
+func photo(id:String)->void:
+    if rendered:await grab("ui-pass/"+id)
+
+func run()->void:
+    rendered=DisplayServer.get_name()!="headless"
+    if rendered:DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT+"ui-pass"))
+    await setup()
+    root.size=Vector2i(1440,810)
+    for i in 14:await process_frame
+    await photo("lobby")
+    await interact("upgrade")
+    check(g.upgrading and g.phase=="menu","training opens")
+    await photo("training")
+    await interact("add_0")
+    await interact("add_1")
+    await interact("add_2")
+    check(g.growth.available(9)==0,"spend points")
+    if rendered:check(not g.screen.hitboxes.has("add_0"),"plus disabled")
+    await photo("spent")
+    tap(KEY_DOWN)
+    tap(KEY_MINUS)
+    check(g.growth.available(9)==0,"cannot refund unassigned points")
+    tap(KEY_UP)
+    tap(KEY_MINUS)
+    tap(KEY_DOWN)
+    tap(KEY_ENTER)
+    check(g.growth.level(9,3)==1 and g.growth.level(9,2)==0,"reassign via keyboard")
+    tap(KEY_RIGHT)
+    check(g.jersey==3 and g.growth.available(3)==3,"switch in lineup order")
+    await interact("shirt18")
+    root.size=Vector2i(800,450)
+    await interact("add_3")
+    await photo("libero")
+    await interact("shirt5")
+    check(g.growth.available(5)==3 and g.growth.level(18,3)==1,"libero isolation")
+    await interact("shirt9")
+    await interact("settings")
+    tap(KEY_ESCAPE)
+    check(g.upgrading and not g.pause_panel,"dismiss returns to upgrade")
+    await interact("return_lobby")
+    check(not g.upgrading,"back to lobby")
+    await interact("mode2")
+    await photo("small")
+    await interact("mode6")
+    await photo("rush")
+    await interact("mode1")
+    await interact("preview")
+    g.stage_time=1.46
+    await photo("swing")
+    await interact("next_stroke")
+    await interact("preview")
+    root.size=Vector2i(1024,768)
+    await interact("mode0")
+    await photo("four")
+    root.size=Vector2i(1470,630)
+    await interact("upgrade_player")
+    await photo("wide")
+    await interact("lobby")
+    root.size=Vector2i(1280,720)
+    tap(KEY_U)
+    check(g.upgrading,"U opens")
+    tap(KEY_ESCAPE)
+    await interact("start")
+    check(g.phase=="ready" and is_equal_approx(g.human.drive_scale,1.005) and is_equal_approx(g.human.run_scale,1.005) and is_equal_approx(g.human.ball_control,1./51.),"upgrades applied on start")
+    await photo("match")
+    tap(KEY_ESCAPE)
+    await interact("back")
+    check(g.growth.available(9)==0,"aborted game awards nothing")
+    tap(KEY_F2)
+    check(g.learning and g.human.drive_scale==1. and g.human.run_scale==1.,"fixed tutorial settings")
+    g.show_menu()
+    g.play()
+    # Let the referee emit a real match-end event at the final point.
+    g.score=[4,0]
+    g.phase="live"
+    g.point(0,"扣球得分")
+    await photo("point")
+    for frame in 320:
+        if g.phase=="end":break
+        await physics_frame
+    check(g.phase=="end" and g.reward_points==2 and g.growth.available(9)==2,"win bonus")
+    g.emit_event("end")
+    g._consume()
+    check(g.matches==1 and g.wins==1 and g.growth.available(9)==2,"result idempotent")
+    await photo("result")
+    await interact("upgrade")
+    check(g.phase=="menu" and g.upgrading and g.jersey==9,"result shortcut")
+    await photo("reward")
+    var path:=OS.get_user_data_dir().replace("\\","/").to_lower()
+    if "/.volley-tools/local-impact/" in path:
+        g.test_run=false
+        g.menu_action("add_0")
+        g.test_run=true
+        var restored:=Game.new()
+        restored._restore()
+        check(restored.jersey==9 and restored.matches==1 and restored.growth.level(9,0)==2 and restored.growth.level(18,3)==1 and restored.growth.available(9)==1,"persist and reload")
+        check(not g.growth_unsaved and restored.growth_backup=="","valid progress file")
+        # An unrecognised save must be preserved before the new one replaces it.
+        var other:=ConfigFile.new()
+        other.set_value("unknown","keep","old progress")
+        check(other.save(g.TRAINING_SAVE)==OK,"write isolated unsupported profile")
+        restored._restore()
+        var backup:String=restored.growth_backup
+        check(backup!="" and FileAccess.file_exists(g.TRAINING_SAVE),"defer backup until saving")
+        check(restored._save_training(),"save replacement")
+        var preserved:=ConfigFile.new()
+        check(backup!="" and preserved.load(backup)==OK and preserved.get_value("unknown","keep","")=="old progress","recoverable previous file")
+        check(other.load(g.TRAINING_SAVE)==OK and other.has_section("growth"),"read replacement")
+        restored.free()
+        print("Verified training_unlimited.cfg and volleyball_roster.cfg in test profile")
+    else:print("Skipping file writes outside test profile")
+    done()

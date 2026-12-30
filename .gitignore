@@ -1,0 +1,37 @@
+# Editor caches and local state
+.godot/
+.import/
+export_credentials.cfg
+*.blend[0-9]*
+*.blend@
+__pycache__/
+*.py[co]
+*.log
+*.tmp
+*.bak
+*.save
+*.sav
+*.cfg.local
+training_*.cfg
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.keystore
+*.p12
+.ssh/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local exports and recordings. Keep the bundled network runtime.
+/Windows/*.exe
+/Windows/*.pck
+/build/
+/dist/
+/macOS/
+*.mp4
+*.avi
+/*.zip

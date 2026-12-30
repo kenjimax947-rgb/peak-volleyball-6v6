@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="192" height="192">
+<defs>
+ <linearGradient id="fabric" x2=".35" y2="1"><stop stop-color="#609afa"/><stop offset=".28" stop-color="#1e68ee"/><stop offset=".72" stop-color="#164cc5"/><stop offset="1" stop-color="#123790"/></linearGradient>
+</defs>
+<path fill="#06225c" d="M34 5q16 5 32 0l21 10 12 26-18 9-4-6 3 50q-27 5-60 0l3-50-4 6L1 41 13 15Z"/>
+<path fill="url(#fabric)" d="M34 5q16 5 32 0l21 10 12 26-18 9-5-9 1 50q-27 5-54 0l1-50-5 9L1 41 13 15Z"/>
+<path fill="#113085" d="m24 23 4 26-2 39 12 4-15-1 1-50-5 9-4-3Zm52 0-4 26 2 39-12 4 15-1-1-50 5 9 4-3Z"/>
+<path fill="#7fefff" d="m13 15 21-10 4 5-26 9Zm74 0L66 5l-4 5 26 9Z"/>
+<path fill="#efffff" d="m2 38 18 9-1 3-18-9Zm96 0-18 9 1 3 18-9ZM33 6q17 2 34 0L50 23Z"/>
+<path fill="#061c49" d="M34 5q16 4 32 0L50 19Z"/>
+</svg>

@@ -1,0 +1,16 @@
+﻿二传战术口令 · 音频说明
+
+本目录 10 段中文口令为本游戏离线合成，使用通用合成音色混合、变速变调、均衡、动态处理和模拟球馆反射。未录制或克隆玩家、照片中人物或其他指定人物的声音。游戏只播放预制的 24 kHz 单声道 PCM 文件，无需联网、麦克风或额外语音软件。
+
+flat    平拉开 / 左边拉开
+quick   中间快 / 快球
+back    背传 / 二号位
+high    四号高球 / 高球
+pipe    后排上 / 后攻
+
+合成模型为 hexgrad 的 Kokoro-82M-v1.1-zh（Apache-2.0），采用 sherpa-onnx 的 int8 多语言版本。本游戏不附带合成模型、词典、推理库或原始音色数据。
+
+模型卡 https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+ONNX 版本 https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1
+推理工具 https://github.com/k2-fsa/sherpa-onnx
+模型许可 https://www.apache.org/licenses/LICENSE-2.0

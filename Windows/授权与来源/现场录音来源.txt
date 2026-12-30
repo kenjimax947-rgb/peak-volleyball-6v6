@@ -1,0 +1,20 @@
+巅峰排球 6V6 · 观众席录音来源
+
+四段混音均使用下列三份 Freesound 现场录音的节选。各原作者将录音以 CC0 1.0 发布。
+All three source recordings are dedicated to the public domain under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+NobodyYouKnowOf — crowd_cheering_and_clapping.wav
+https://freesound.org/people/NobodyYouKnowOf/sounds/410868/
+AlaskaRobotics — cheering and clapping crowd 1
+https://freesound.org/people/AlaskaRobotics/sounds/221568/
+HowardV — small crowd cheering
+https://freesound.org/people/HowardV/sounds/264377/
+
+各段独立裁剪、滤波、变速、声道调整、分层混音并添加室内早期反射和淡出。
+Edited, filtered, retimed, layered and mixed with early reflections. Stereo Ogg Vorbis, 44.1 kHz, one shot.
+文件         时长     峰值 dBFS    均方根 dBFS
+serve1.ogg   1.13 s      -0.92         -16.24
+serve2.ogg   1.27 s      -1.09         -15.79
+point1.ogg   2.44 s      -1.08         -12.67
+point2.ogg   2.61 s      -0.92         -12.08
